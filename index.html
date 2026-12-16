@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funweid 趣风像机 · 面对面比划猜词</title>
-<meta name="description" content="Funweid（趣风像机）：一部手机就能玩的比划猜词游戏。完全离线、无需账号、无广告，19 种语言、16 个主题，支持录制带水印的互动视频。">
-<meta property="og:title" content="Funweid 趣风像机 · 面对面比划猜词">
+<meta name="description" content="Funweid（趣风像机）：一部手机就能玩的比划猜词游戏。完全离线、无需账号、无广告，19 种语言、17 类主题，支持录制带水印的互动视频。">
+<meta property="og:title" content="Funweid · 面对面比划猜词">
 <meta property="og:description" content="不用联网、不用注册，选个主题就能开局。19 种语言，一桌人都能玩。">
 <meta property="og:image" content="assets/icon-fw.png">
 <meta name="theme-color" content="#3ec7a6">
@@ -35,6 +35,8 @@
     font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","微软雅黑",-apple-system,"Segoe UI",Roboto,sans-serif;
     line-height:1.8;font-size:16px;
   }
+  body.lang-zh .en{display:none;}
+  body.lang-en .zh{display:none;}
   a{color:inherit;}
   .wrap{max-width:1100px;margin:0 auto;padding:0 22px;}
 
@@ -49,12 +51,18 @@
   .nav .logo{width:46px;height:46px;border-radius:14px;box-shadow:0 5px 0 rgba(18,59,52,.14);display:block;}
   .nav .brand{font-weight:900;font-size:21px;letter-spacing:.4px;}
   .nav .brand small{display:block;font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:2px;}
-  .nav .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+  .nav .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
   .nav .links a{
     text-decoration:none;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;
     border:2px solid var(--line);background:var(--paper);transition:.16s;
   }
   .nav .links a:hover{background:var(--mint-soft);border-color:var(--mint);}
+  .lang{display:flex;background:#eef4f1;border-radius:999px;padding:3px;border:2px solid var(--line);}
+  .lang button{
+    border:0;background:transparent;cursor:pointer;font-family:inherit;
+    padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;color:var(--ink-2);transition:.16s;
+  }
+  .lang button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,30,40,.14);}
 
   /* ---------- buttons ---------- */
   .btn{
@@ -64,15 +72,12 @@
   }
   .btn:hover{transform:translate(0,3px);box-shadow:0 3px 0 var(--ink);}
   .btn.ghost{background:var(--paper);}
-  .btn.mint{background:var(--mint);}
 
   /* ---------- hero ---------- */
   .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;padding:46px 0 34px;}
-  .hero h1{
-    font-size:clamp(40px,6.4vw,72px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-1px;
-  }
+  .hero h1{font-size:clamp(40px,6.4vw,72px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-1px;}
   .hero h1 em{font-style:normal;color:var(--mint-2);}
-  .hero .cn{font-size:clamp(19px,2.6vw,25px);font-weight:800;color:var(--ink-2);margin:6px 0 0;letter-spacing:3px;}
+  .hero .cn{font-size:clamp(17px,2.4vw,23px);font-weight:800;color:var(--ink-2);margin:6px 0 0;letter-spacing:3px;}
   .hero .lead{font-size:clamp(18px,2.2vw,21px);font-weight:800;margin:20px 0 8px;}
   .hero .desc{margin:0 0 24px;color:var(--ink-2);max-width:520px;font-size:15.5px;}
   .hero .cta{display:flex;gap:12px;flex-wrap:wrap;}
@@ -82,17 +87,13 @@
     background:var(--mint-soft);color:var(--mint-deep);border:2px solid rgba(26,169,140,.25);
   }
 
-  /* art collage */
   .collage{position:relative;height:430px;}
   .collage figure{margin:0;position:absolute;border-radius:20px;overflow:hidden;box-shadow:var(--clay);border:4px solid #fff;}
   .collage img{display:block;width:100%;height:100%;object-fit:cover;}
   .c1{width:236px;height:236px;left:0;top:34px;transform:rotate(-6deg);}
   .c2{width:190px;height:190px;right:6px;top:0;transform:rotate(5deg);}
   .c3{width:206px;height:206px;right:34px;bottom:6px;transform:rotate(-4deg);}
-  .c4{
-    width:104px;height:104px;left:150px;bottom:34px;transform:rotate(7deg);border-radius:28px;
-    border:4px solid #fff;box-shadow:var(--clay);
-  }
+  .c4{width:104px;height:104px;left:150px;bottom:34px;transform:rotate(7deg);border-radius:28px;border:4px solid #fff;box-shadow:var(--clay);}
   .badge{
     position:absolute;left:-6px;top:-4px;background:var(--coral);color:#fff;font-weight:900;font-size:13px;
     padding:6px 14px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 5px 0 rgba(18,59,52,.18);
@@ -119,11 +120,11 @@
     width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
     font-size:20px;font-weight:900;margin-bottom:12px;border:2px solid rgba(18,59,52,.1);
   }
+  .card .ico .en{font-size:12.5px;letter-spacing:.6px;}
   .card h3{margin:0 0 6px;font-size:18.5px;font-weight:900;}
   .card p{margin:0;color:var(--ink-2);font-size:15px;}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s;}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
   .step{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:26px 24px;position:relative;box-shadow:0 10px 0 -3px rgba(18,59,52,.07);}
   .step .n{
     width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -134,17 +135,15 @@
   .step h3{margin:0 0 6px;font-size:17.5px;font-weight:900;}
   .step p{margin:0;color:var(--ink-2);font-size:14.5px;}
 
-  /* themes */
   .themes{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
   .theme{position:relative;border-radius:18px;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:var(--clay);}
   .theme img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;}
-  .theme span{
+  .theme .lbl{
     position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);
     padding:4px 6px;font-size:12px;font-weight:900;letter-spacing:.2px;text-align:center;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
 
-  /* highlights */
   .panel{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:var(--clay);}
   .hlist{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:0;padding:0;list-style:none;}
   .hlist li{position:relative;padding-left:30px;font-size:15px;color:var(--ink-2);}
@@ -158,7 +157,6 @@
     border-bottom:2.4px solid var(--mint-2);transform:rotate(-45deg);
   }
 
-  /* faq */
   details{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;}
   details[open]{border-color:rgba(26,169,140,.4);box-shadow:0 8px 0 -4px rgba(18,59,52,.08);}
   summary{cursor:pointer;font-weight:900;font-size:16px;list-style:none;}
@@ -167,7 +165,6 @@
   details[open] summary::before{content:"－";}
   details p{margin:10px 0 0;color:var(--ink-2);font-size:15px;}
 
-  /* footer */
   footer{background:var(--mint-deep);color:#eafaf5;margin-top:40px;padding:44px 0 34px;}
   .fgrid{display:flex;gap:26px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start;}
   .fbrand{display:flex;gap:14px;align-items:center;}
@@ -189,7 +186,7 @@
     .hlist{grid-template-columns:1fr;}
   }
   @media (max-width:620px){
-    .nav .links{display:none;}
+    .nav .links a{display:none;}
     .themes{grid-template-columns:repeat(2,1fr);gap:12px;}
     .collage{height:330px;}
     .c1{width:184px;height:184px;}
@@ -201,18 +198,21 @@
   }
 </style>
 </head>
-<body>
+<body class="lang-zh">
 
 <header>
   <div class="wrap nav">
-    <img class="logo" src="assets/icon-fw.png" alt="Funweid 应用图标">
-    <div class="brand">Funweid<small>趣风像机</small></div>
+    <img class="logo" src="assets/icon-fw.png" alt="Funweid">
+    <div class="brand">Funweid<small><span class="zh">趣风像机</span><span class="en">CHARADES</span></small></div>
     <nav class="links">
-      <a href="#how">怎么玩</a>
-      <a href="#themes">主题</a>
-      <a href="#new">版本亮点</a>
-      <a href="#faq">常见问题</a>
-      <a href="https://bizejian.github.io/funweid-legal/">隐私与协议</a>
+      <a href="#how"><span class="zh">怎么玩</span><span class="en">How</span></a>
+      <a href="#themes"><span class="zh">主题</span><span class="en">Themes</span></a>
+      <a href="#new"><span class="zh">版本亮点</span><span class="en">What's new</span></a>
+      <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
+      <a href="https://bizejian.github.io/funweid-legal/"><span class="zh">隐私与协议</span><span class="en">Legal</span></a>
+      <span class="lang">
+        <button data-lang="zh" class="on">中文</button><button data-lang="en">EN</button>
+      </span>
     </nav>
   </div>
 </header>
@@ -222,55 +222,58 @@
     <section class="hero">
       <div>
         <h1>Fun<em>weid</em></h1>
-        <p class="cn">趣 风 像 机</p>
-        <p class="lead">面对面比划猜词，一部手机就够。</p>
-        <p class="desc">一人看题、用动作和表情把答案“演”出来，其他人猜。相机只对着表演的人，麦克风只收这一桌的声音——不用联网、不用注册，选个主题就能开局。</p>
+        <p class="cn"><span class="zh">趣 风 像 机</span><span class="en">CHARADES, FACE TO FACE</span></p>
+        <p class="lead"><span class="zh">面对面比划猜词，一部手机就够。</span><span class="en">Charades with the people in front of you. One phone is enough.</span></p>
+        <p class="desc">
+          <span class="zh">一人看题、用动作和表情把答案“演”出来，其他人猜。相机只对着表演的人，麦克风只收这一桌的声音——不用联网、不用注册，选个主题就能开局。</span>
+          <span class="en">One player reads the prompt and acts it out; everyone else guesses. The camera points at whoever is performing, the mic picks up just this table. No internet, no sign-up — pick a theme and start.</span>
+        </p>
         <div class="cta">
-          <a class="btn" href="https://appgallery.huawei.com/" target="_blank" rel="noopener">华为应用市场搜索 Funweid</a>
-          <a class="btn ghost" href="#how">先看看怎么玩</a>
+          <a class="btn" href="https://appgallery.huawei.com/" target="_blank" rel="noopener"><span class="zh">华为应用市场搜索 Funweid</span><span class="en">Find Funweid on AppGallery</span></a>
+          <a class="btn ghost" href="#how"><span class="zh">先看看怎么玩</span><span class="en">See how it plays</span></a>
         </div>
         <div class="chips">
-          <span class="chip">完全离线</span>
-          <span class="chip">无账号 · 无广告</span>
-          <span class="chip">19 种语言</span>
-          <span class="chip">17 类主题 + 大杂烩</span>
+          <span class="chip"><span class="zh">完全离线</span><span class="en">Fully offline</span></span>
+          <span class="chip"><span class="zh">无账号 · 无广告</span><span class="en">No account · no ads</span></span>
+          <span class="chip"><span class="zh">19 种语言</span><span class="en">19 languages</span></span>
+          <span class="chip"><span class="zh">17 类主题 + 大杂烩</span><span class="en">17 themes + Mix</span></span>
         </div>
       </div>
       <div class="collage">
-        <span class="badge">聚会暖场 3 分钟</span>
-        <figure class="c1"><img src="assets/art_cat_dianying.webp" alt="电影主题插画"></figure>
-        <figure class="c2"><img src="assets/art_cat_dazahui.webp" alt="大杂烩主题插画"></figure>
-        <figure class="c3"><img src="assets/art_cat_dongman.webp" alt="动漫主题插画"></figure>
-        <figure class="c4"><img src="assets/icon-fw.png" alt="Funweid 图标"></figure>
+        <span class="badge"><span class="zh">聚会暖场 3 分钟</span><span class="en">Warm-up in 3 min</span></span>
+        <figure class="c1"><img src="assets/art_cat_dianying.webp" alt="Movie theme art"></figure>
+        <figure class="c2"><img src="assets/art_cat_dazahui.webp" alt="Mix theme art"></figure>
+        <figure class="c3"><img src="assets/art_cat_dongman.webp" alt="Anime theme art"></figure>
+        <figure class="c4"><img src="assets/icon-fw.png" alt="Funweid icon"></figure>
       </div>
     </section>
   </div>
 
   <section id="feature">
     <div class="wrap">
-      <span class="tag">为什么顺手</span>
-      <h2>四件事做到位，就能上桌</h2>
-      <p class="sub">没有积分、没有会员、没有引导注册。打开就是游戏本身。</p>
+      <span class="tag"><span class="zh">为什么顺手</span><span class="en">WHY IT WORKS</span></span>
+      <h2><span class="zh">四件事做到位，就能上桌</span><span class="en">Four things done right, nothing else</span></h2>
+      <p class="sub"><span class="zh">没有积分、没有会员、没有引导注册。打开就是游戏本身。</span><span class="en">No points, no membership, no sign-up funnel. You open it and you are already playing.</span></p>
       <div class="grid4">
         <div class="card">
-          <div class="ico" style="background:var(--mint-soft);color:var(--mint-deep)">离</div>
-          <h3>全程离线</h3>
-          <p>不申请网络权限，题库和主题都在安装包里。地铁里、山上、飞机上，照样能开局。</p>
+          <div class="ico" style="background:var(--mint-soft);color:var(--mint-deep)"><span class="zh">离</span><span class="en">OFF</span></div>
+          <h3><span class="zh">全程离线</span><span class="en">Offline all the way</span></h3>
+          <p><span class="zh">不申请网络权限，题库和主题都在安装包里。地铁里、山上、飞机上，照样能开局。</span><span class="en">The app never asks for network access — prompts and artwork ship inside the package. Subway, mountain top, airplane: it still plays.</span></p>
         </div>
         <div class="card">
-          <div class="ico" style="background:#fdece9;color:#d4462f">录</div>
-          <h3>录下来就是成片</h3>
-          <p>内置录制，锁定 30fps，码率按机型画幅自动匹配；成片带「HarmonyOS + 应用图标 + Funweid」三段式水印，随画面缓慢漂移。</p>
+          <div class="ico" style="background:#fdece9;color:#d4462f"><span class="zh">录</span><span class="en">REC</span></div>
+          <h3><span class="zh">录下来就是成片</span><span class="en">Record it, keep the clip</span></h3>
+          <p><span class="zh">内置录制，锁定 30fps，码率按机型画幅自动匹配；成片带「HarmonyOS + 应用图标 + Funweid」三段式水印，随画面缓慢漂移。</span><span class="en">Built-in recording locked at 30fps, bitrate matched to your screen and chipset. Every clip carries the three-part watermark — HarmonyOS, app icon, Funweid — drifting slowly across the frame.</span></p>
         </div>
         <div class="card">
-          <div class="ico" style="background:#eef8fd;color:#1c7fa3">语</div>
-          <h3>19 种语言，一桌人都能玩</h3>
-          <p>中、英、日、韩、泰、越、马来、印尼、西、葡、法、德、荷、土、阿、印地、意、俄、乌克兰语，界面随系统语言自动切换。</p>
+          <div class="ico" style="background:#eef8fd;color:#1c7fa3"><span class="zh">语</span><span class="en">LANG</span></div>
+          <h3><span class="zh">19 种语言，一桌人都能玩</span><span class="en">19 languages, one table can play</span></h3>
+          <p><span class="zh">中、英、日、韩、泰、越、马来、印尼、西、葡、法、德、荷、土、阿、印地、意、俄、乌克兰语，界面随系统语言自动切换。</span><span class="en">Chinese, English, Japanese, Korean, Thai, Vietnamese, Malay, Indonesian, Spanish, Portuguese, French, German, Dutch, Turkish, Arabic, Hindi, Italian, Russian and Ukrainian — the UI follows your system language.</span></p>
         </div>
         <div class="card">
-          <div class="ico" style="background:#fff7e0;color:#b57f00">题</div>
-          <h3>出题越玩越懂你</h3>
-          <p>开局先给暖场题，跳过或没猜出的题会在后面的局次里重新出现——不会白丢一道题。</p>
+          <div class="ico" style="background:#fff7e0;color:#b57f00"><span class="zh">题</span><span class="en">QA</span></div>
+          <h3><span class="zh">出题越玩越懂你</span><span class="en">Prompts that come back around</span></h3>
+          <p><span class="zh">开局先给暖场题，跳过或没猜出的题会在后面的局次里重新出现——不会白丢一道题。</span><span class="en">Every game opens with warm-up prompts, and anything skipped or missed returns in a later round — no prompt is wasted.</span></p>
         </div>
       </div>
     </div>
@@ -278,24 +281,24 @@
 
   <section id="how">
     <div class="wrap">
-      <span class="tag mint">怎么玩</span>
-      <h2>三步，不用讲规则</h2>
-      <p class="sub">第一次玩的人，看一遍就会。</p>
+      <span class="tag mint"><span class="zh">怎么玩</span><span class="en">HOW TO PLAY</span></span>
+      <h2><span class="zh">三步，不用讲规则</span><span class="en">Three steps. No rules to explain.</span></h2>
+      <p class="sub"><span class="zh">第一次玩的人，看一遍就会。</span><span class="en">Anyone who has never played gets it in one look.</span></p>
       <div class="steps">
         <div class="step">
           <div class="n">1</div>
-          <h3>选主题，点开始</h3>
-          <p>17 类主题随心情挑，犯选择困难就开「大杂烩」，什么题都有。</p>
+          <h3><span class="zh">选主题，点开始</span><span class="en">Pick a theme, hit start</span></h3>
+          <p><span class="zh">17 类主题随心情挑，犯选择困难就开「大杂烩」，什么题都有。</span><span class="en">Choose from 17 themed decks, or go Mix when nobody can decide — it pulls from all of them.</span></p>
         </div>
         <div class="step">
           <div class="n">2</div>
-          <h3>举着手机演</h3>
-          <p>题目只有表演的人看得见，浮在画面上方；倒计时和剩余题数都在题卡里，长题目自动换行不截断。</p>
+          <h3><span class="zh">举着手机演</span><span class="en">Hold the phone up and act</span></h3>
+          <p><span class="zh">题目只有表演的人看得见，浮在画面上方；倒计时和剩余题数都在题卡里，长题目自动换行不截断。</span><span class="en">Only the performer sees the prompt, floating above the frame. The timer and remaining count sit on that card, and long prompts wrap instead of being cut off.</span></p>
         </div>
         <div class="step">
           <div class="n">3</div>
-          <h3>猜中就下一题</h3>
-          <p>猜不出就跳过。一局结束自动结算，想留个纪念就开录制，成片直接存到本地。</p>
+          <h3><span class="zh">猜中就下一题</span><span class="en">Guess right, move on</span></h3>
+          <p><span class="zh">猜不出就跳过。一局结束自动结算，想留个纪念就开录制，成片直接存到本地。</span><span class="en">Skip what you cannot get. The round settles itself at the end; turn on recording if you want to remember it — the clip stays on your phone.</span></p>
         </div>
       </div>
     </div>
@@ -303,45 +306,45 @@
 
   <section id="themes">
     <div class="wrap">
-      <span class="tag coral">主题</span>
-      <h2>17 类主题，换一套就换一种画风</h2>
-      <p class="sub">每个主题都有自己的画风；玩腻一套就换一套，也可以直接开不限时的大杂烩。</p>
+      <span class="tag coral"><span class="zh">主题</span><span class="en">THEMES</span></span>
+      <h2><span class="zh">17 类主题，换一套就换一种画风</span><span class="en">17 decks, a different art style each time</span></h2>
+      <p class="sub"><span class="zh">每个主题都有自己的画风；玩腻一套就换一套，也可以直接开不限时的大杂烩。</span><span class="en">Every deck has its own look. Switch when you get bored, or play Mix with no time limit at all.</span></p>
       <div class="themes">
-        <div class="theme"><img loading="lazy" src="assets/art_cat_dazahui.webp" alt="大杂烩主题插画"><span>大杂烩 Mix</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_dianying.webp" alt="电影主题插画"><span>电影 Movie</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_dongman.webp" alt="动漫主题插画"><span>动漫 Anime</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_renwu.webp" alt="人物主题插画"><span>人物 People</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_dongwu.webp" alt="动物主题插画"><span>动物 Animal</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_shiwu.webp" alt="食物主题插画"><span>食物 Food</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_wupin.webp" alt="物品主题插画"><span>物品 Object</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_yundong.webp" alt="运动主题插画"><span>运动 Sport</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_youxi.webp" alt="游戏主题插画"><span>游戏 Game</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_lishi.webp" alt="历史主题插画"><span>历史 History</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_dili.webp" alt="地理主题插画"><span>地理 Geo</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_zhiye.webp" alt="职业主题插画"><span>职业 Job</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_chengyu.webp" alt="成语主题插画"><span>成语 Idiom</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_suyu.webp" alt="俗语主题插画"><span>俗语 Proverb</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_xieyingeng.webp" alt="谐音梗主题插画"><span>谐音梗 Pun</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_renwen.webp" alt="人文主题插画"><span>人文 Culture</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_shijian.webp" alt="事件主题插画"><span>事件 Event</span></div>
-        <div class="theme"><img loading="lazy" src="assets/art_cat_qingxu.webp" alt="情绪主题插画"><span>情绪 Mood</span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_dazahui.webp" alt="Mix theme art"><span class="lbl"><span class="zh">大杂烩</span><span class="en">Mix</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_dianying.webp" alt="Movie theme art"><span class="lbl"><span class="zh">电影</span><span class="en">Movie</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_dongman.webp" alt="Anime theme art"><span class="lbl"><span class="zh">动漫</span><span class="en">Anime</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_renwu.webp" alt="People theme art"><span class="lbl"><span class="zh">人物</span><span class="en">People</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_dongwu.webp" alt="Animal theme art"><span class="lbl"><span class="zh">动物</span><span class="en">Animal</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_shiwu.webp" alt="Food theme art"><span class="lbl"><span class="zh">食物</span><span class="en">Food</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_wupin.webp" alt="Object theme art"><span class="lbl"><span class="zh">物品</span><span class="en">Object</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_yundong.webp" alt="Sport theme art"><span class="lbl"><span class="zh">运动</span><span class="en">Sport</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_youxi.webp" alt="Game theme art"><span class="lbl"><span class="zh">游戏</span><span class="en">Game</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_lishi.webp" alt="History theme art"><span class="lbl"><span class="zh">历史</span><span class="en">History</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_dili.webp" alt="Geo theme art"><span class="lbl"><span class="zh">地理</span><span class="en">Geo</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_zhiye.webp" alt="Job theme art"><span class="lbl"><span class="zh">职业</span><span class="en">Job</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_chengyu.webp" alt="Idiom theme art"><span class="lbl"><span class="zh">成语</span><span class="en">Idiom</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_suyu.webp" alt="Proverb theme art"><span class="lbl"><span class="zh">俗语</span><span class="en">Proverb</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_xieyingeng.webp" alt="Pun theme art"><span class="lbl"><span class="zh">谐音梗</span><span class="en">Pun</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_renwen.webp" alt="Culture theme art"><span class="lbl"><span class="zh">人文</span><span class="en">Culture</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_shijian.webp" alt="Event theme art"><span class="lbl"><span class="zh">事件</span><span class="en">Event</span></span></div>
+        <div class="theme"><img loading="lazy" src="assets/art_cat_qingxu.webp" alt="Mood theme art"><span class="lbl"><span class="zh">情绪</span><span class="en">Mood</span></span></div>
       </div>
     </div>
   </section>
 
   <section id="new">
     <div class="wrap">
-      <span class="tag">本版亮点</span>
-      <h2>这一版，手感更顺</h2>
-      <p class="sub">主题体验、题卡、录制、出题策略都做了调整。</p>
+      <span class="tag"><span class="zh">本版亮点</span><span class="en">WHAT'S NEW</span></span>
+      <h2><span class="zh">这一版，手感更顺</span><span class="en">This build feels smoother</span></h2>
+      <p class="sub"><span class="zh">主题体验、题卡、录制、出题策略都做了调整。</span><span class="en">Theme switching, prompt cards, recording and prompt logic all got reworked.</span></p>
       <div class="panel">
         <ul class="hlist">
-          <li><b>主题随心切换</b>　玩腻一套换一套，大杂烩主题想玩多久玩多久。</li>
-          <li><b>悬浮题卡升级</b>　倒计时与剩余题数并入题卡，长题目自动换行，不再截断。</li>
-          <li><b>水印三段式</b>　「HarmonyOS + 应用图标 + Funweid」随画面缓慢漂移，撞到屏幕边缘会挤压回弹。</li>
-          <li><b>录制更稳</b>　锁定 30fps，码率按机型画幅与性能自动匹配，画质与文件体积更均衡。</li>
-          <li><b>出题更耐玩</b>　开局优先暖场题，本局跳过或未猜出的题会在后续局次重新出现。</li>
-          <li><b>默认后摄</b>　首次打开即开启后置摄像头预览，可随时切换双摄 / 前摄 / 关。</li>
+          <li><span class="zh"><b>主题随心切换</b>　玩腻一套换一套，大杂烩主题想玩多久玩多久。</span><span class="en"><b>Swap themes freely</b> — switch whenever a deck gets stale; Mix has no time limit.</span></li>
+          <li><span class="zh"><b>悬浮题卡升级</b>　倒计时与剩余题数并入题卡，长题目自动换行，不再截断。</span><span class="en"><b>Better floating card</b> — timer and remaining count live on the card, long prompts wrap instead of being cut.</span></li>
+          <li><span class="zh"><b>水印三段式</b>　「HarmonyOS + 应用图标 + Funweid」随画面缓慢漂移，撞到屏幕边缘会挤压回弹。</span><span class="en"><b>Three-part watermark</b> — HarmonyOS, app icon and Funweid drift slowly, squashing and bouncing off the screen edges.</span></li>
+          <li><span class="zh"><b>录制更稳</b>　锁定 30fps，码率按机型画幅与性能自动匹配，画质与文件体积更均衡。</span><span class="en"><b>Steadier recording</b> — locked at 30fps, bitrate auto-matched to screen size and performance for a better size-to-quality trade-off.</span></li>
+          <li><span class="zh"><b>出题更耐玩</b>　开局优先暖场题，本局跳过或未猜出的题会在后续局次重新出现。</span><span class="en"><b>Smarter prompts</b> — games open with warm-ups; skipped or missed prompts return in later rounds.</span></li>
+          <li><span class="zh"><b>默认后摄</b>　首次打开即开启后置摄像头预览，可随时切换双摄 / 前摄 / 关。</span><span class="en"><b>Rear camera by default</b> — the preview starts on the back camera; switch to dual, front or off anytime.</span></li>
         </ul>
       </div>
     </div>
@@ -349,28 +352,28 @@
 
   <section id="faq">
     <div class="wrap">
-      <span class="tag mint">常见问题</span>
-      <h2>你可能想问的</h2>
-      <p class="sub">还有别的，直接发邮件给我们。</p>
+      <span class="tag mint"><span class="zh">常见问题</span><span class="en">FAQ</span></span>
+      <h2><span class="zh">你可能想问的</span><span class="en">You might be wondering</span></h2>
+      <p class="sub"><span class="zh">还有别的，直接发邮件给我们。</span><span class="en">Anything else, just email us.</span></p>
       <details open>
-        <summary>需要联网吗？</summary>
-        <p>不需要。Funweid 完全离线运行，连网络权限都不申请，所以也不会有广告和推送。</p>
+        <summary><span class="zh">需要联网吗？</span><span class="en">Does it need internet?</span></summary>
+        <p><span class="zh">不需要。Funweid 完全离线运行，连网络权限都不申请，所以也不会有广告和推送。</span><span class="en">No. Funweid runs fully offline and never requests network permission — which also means no ads and no push notifications.</span></p>
       </details>
       <details>
-        <summary>要注册账号吗？</summary>
-        <p>不用。没有账号体系，也没有登录、充值、内购。装好就能玩。</p>
+        <summary><span class="zh">要注册账号吗？</span><span class="en">Do I need an account?</span></summary>
+        <p><span class="zh">不用。没有账号体系，也没有登录、充值、内购。装好就能玩。</span><span class="en">No. There is no account system, no login, no top-ups, no in-app purchases. Install it and play.</span></p>
       </details>
       <details>
-        <summary>为什么要相机和麦克风权限？</summary>
-        <p>相机用来拍正在表演的人，麦克风用来收这一桌的声音，两者都只为录制服务。画面和声音只写进你手机里，不上传任何服务器。</p>
+        <summary><span class="zh">为什么要相机和麦克风权限？</span><span class="en">Why camera and microphone access?</span></summary>
+        <p><span class="zh">相机用来拍正在表演的人，麦克风用来收这一桌的声音，两者都只为录制服务。画面和声音只写进你手机里，不上传任何服务器。</span><span class="en">The camera films the person performing, the mic captures the table — both only for recording. Footage and audio are written to your phone and never uploaded to any server.</span></p>
       </details>
       <details>
-        <summary>录好的视频在哪？</summary>
-        <p>成片保存在手机本地相册里，App 内的录制列表也能回看、分享。删掉的内容会在回收站留 7 天，之后自动清理。</p>
+        <summary><span class="zh">录好的视频在哪？</span><span class="en">Where do my clips go?</span></summary>
+        <p><span class="zh">成片保存在手机本地相册里，App 内的录制列表也能回看、分享。删掉的内容会在回收站留 7 天，之后自动清理。</span><span class="en">Clips are saved to your phone's gallery, and the in-app recording list lets you review and share them. Deleted items stay in the recycle bin for 7 days, then are cleaned up automatically.</span></p>
       </details>
       <details>
-        <summary>能自己加题目吗？</summary>
-        <p>自定义题库入口暂未开放，做好了会在这个页面和版本说明里告诉大家。</p>
+        <summary><span class="zh">能自己加题目吗？</span><span class="en">Can I add my own prompts?</span></summary>
+        <p><span class="zh">自定义题库入口暂未开放，做好了会在这个页面和版本说明里告诉大家。</span><span class="en">Custom decks are not open yet. When they are, we will say so on this page and in the release notes.</span></p>
       </details>
     </div>
   </section>
@@ -380,34 +383,54 @@
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand">
-        <img src="assets/icon-fw.png" alt="Funweid 图标">
+        <img src="assets/icon-fw.png" alt="Funweid icon">
         <div>
-          <b>Funweid 趣风像机</b>
-          <span>面对面比划猜词 · 完全离线</span>
+          <b>Funweid</b>
+          <span><span class="zh">面对面比划猜词 · 完全离线</span><span class="en">Charades face to face · fully offline</span></span>
         </div>
       </div>
       <div class="fcol">
-        <b>条款</b>
-        <a href="https://bizejian.github.io/funweid-legal/#privacy">隐私政策</a><br>
-        <a href="https://bizejian.github.io/funweid-legal/#terms">用户协议</a>
+        <b><span class="zh">条款</span><span class="en">LEGAL</span></b>
+        <a href="https://bizejian.github.io/funweid-legal/#privacy"><span class="zh">隐私政策</span><span class="en">Privacy Policy</span></a><br>
+        <a href="https://bizejian.github.io/funweid-legal/#terms"><span class="zh">用户协议</span><span class="en">Terms of Service</span></a>
       </div>
       <div class="fcol">
-        <b>联系</b>
+        <b><span class="zh">联系</span><span class="en">CONTACT</span></b>
         <a href="mailto:qq345243@gmail.com">qq345243@gmail.com</a>
       </div>
       <div class="fcol">
-        <b>应用信息</b>
-        开发者：Fox-bi<br>
-        协议版本：1.0.1
+        <b><span class="zh">应用信息</span><span class="en">APP INFO</span></b>
+        <span class="zh">开发者：Fox-bi<br>协议版本：1.0.1</span>
+        <span class="en">Developer: Fox-bi<br>Agreement version: 1.0.1</span>
       </div>
     </div>
-    <div class="fnote">© 2026 Funweid · 本页由开发者维护，内容与华为应用市场版本说明保持一致。</div>
+    <div class="fnote"><span class="zh">© 2026 Funweid · 本页由开发者维护，内容与华为应用市场版本说明保持一致。</span><span class="en">© 2026 Funweid · Maintained by the developer; content follows the AppGallery release notes.</span></div>
   </div>
 </footer>
 
+<script>
+(function () {
+  var KEY = 'funweid-site-lang';
+  var TITLES = { zh: 'Funweid 趣风像机 · 面对面比划猜词', en: 'Funweid · Charades, face to face' };
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  function apply(lang) {
+    document.body.className = 'lang-' + lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = TITLES[lang] || TITLES.zh;
+    buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) { saved = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'; }
+  apply(saved);
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(b.dataset.lang);
+      try { localStorage.setItem(KEY, b.dataset.lang); } catch (e) {}
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
-
-
-
-
