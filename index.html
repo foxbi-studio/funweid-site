@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funweid · 面对面比划猜词</title>
-<meta name="description" content="Funweid：一部手机就能玩的比划猜词游戏。完全离线、无需账号、无广告，19 种语言、14 类主题，支持录制带水印的互动视频。当前版本限时免费，后续版本可能改为付费下载或提供内购。适合 8 岁以上，家庭聚会与团建热场都能玩。">
+<meta name="description" content="Funweid：一部手机就能玩的比划猜词游戏。完全离线、无需账号、无广告，19 种语言、14 类主题，支持录制带水印的互动视频。当前线上版本 1.1.0 免费，下一版本 1.2.0 计划改为付费下载（一次性购买，无内购）。适合 8 岁以上，家庭聚会与团建热场都能玩。">
 <meta property="og:title" content="Funweid · 面对面比划猜词">
 <meta property="og:description" content="不用联网、不用注册，选个主题就能开局。19 种语言，一桌人都能玩。">
 <meta property="og:image" content="assets/icon-fw.png">
@@ -145,6 +145,14 @@
   }
 
   .panel{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:var(--clay);}
+  .vtable{width:100%;border-collapse:collapse;font-size:14.5px;}
+  .vtable thead th{font-weight:700;color:var(--ink);font-size:13px;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--line);padding:10px 12px;text-align:left;}
+  .vtable td{border-bottom:1px solid var(--line);padding:13px 12px;color:var(--ink-2);vertical-align:top;line-height:1.6;}
+  .vtable tbody tr:last-child td{border-bottom:0;}
+  .vtable td:first-child{font-weight:700;color:var(--ink);white-space:nowrap;width:22%;}
+  .vtable .next{color:var(--ink);font-weight:600;}
+  .vtable .next em{display:inline-block;font-style:normal;font-size:11.5px;background:var(--mint);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px;}
+  .vnote{margin:18px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.75;}
   .hlist{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:0;padding:0;list-style:none;}
   .hlist li{position:relative;padding-left:30px;font-size:15px;color:var(--ink-2);}
   .hlist li b{color:var(--ink);}
@@ -208,6 +216,7 @@
       <a href="#how"><span class="zh">怎么玩</span><span class="en">How</span></a>
       <a href="#themes"><span class="zh">主题</span><span class="en">Themes</span></a>
       <a href="#new"><span class="zh">版本亮点</span><span class="en">What's new</span></a>
+      <a href="#next"><span class="zh">下一版本</span><span class="en">Next</span></a>
       <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
       <a href="https://foxbi-studio.github.io/funweid-legal/"><span class="zh">隐私与协议</span><span class="en">Legal</span></a>
       <span class="lang">
@@ -350,6 +359,58 @@
     </div>
   </section>
 
+  <section id="next">
+    <div class="wrap">
+      <span class="tag mint"><span class="zh">下一版本</span><span class="en">NEXT BUILD</span></span>
+      <h2><span class="zh">1.2.0：主题全部放开，改成付费下载</span><span class="en">1.2.0: every theme unlocked, moving to a paid download</span></h2>
+      <p class="sub"><span class="zh">应用市场里现在能下到的是 1.1.0，免费。1.2.0 还没发布，这里先把它和 1.1.0 的差别摆清楚。</span><span class="en">What you can download today is 1.1.0, free. 1.2.0 is not out yet — here is exactly how it differs.</span></p>
+      <div class="panel">
+        <table class="vtable">
+          <thead>
+            <tr>
+              <th><span class="zh">项目</span><span class="en">Item</span></th>
+              <th><span class="zh">1.1.0 · 当前线上</span><span class="en">1.1.0 · live now</span></th>
+              <th><span class="zh">1.2.0 · 下一版本</span><span class="en">1.2.0 · next</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="zh">获取方式</span><span class="en">Getting it</span></td>
+              <td><span class="zh">免费下载</span><span class="en">Free download</span></td>
+              <td class="next"><span class="zh">付费下载，一次性买断，无内购<em>变更</em></span><span class="en">Paid download, one-time purchase, no IAP<em>CHANGED</em></span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">题库主题</span><span class="en">Themes</span></td>
+              <td><span class="zh">14 个主题各可免费玩 30 分钟，大杂烩不限时</span><span class="en">14 themes, 30 min each; Mix unlimited</span></td>
+              <td class="next"><span class="zh">全部主题都不限时<em>变更</em></span><span class="en">No time limit on any theme<em>CHANGED</em></span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">界面</span><span class="en">Look &amp; feel</span></td>
+              <td><span class="zh">现有样式</span><span class="en">Current style</span></td>
+              <td class="next"><span class="zh">印刷拼贴硬边风格，页面切换与按键补上动效</span><span class="en">Print-collage hard-edge look, with transitions and press feedback</span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">折叠屏</span><span class="en">Foldables</span></td>
+              <td><span class="zh">常规适配</span><span class="en">Standard support</span></td>
+              <td class="next"><span class="zh">半折悬停只用朝上的半屏，两面都能上下滑切题</span><span class="en">Half-fold uses only the upper half; swipe on either side to change cards</span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">自定义题库</span><span class="en">Custom word packs</span></td>
+              <td><span class="zh">暂未开放</span><span class="en">Closed</span></td>
+              <td><span class="zh">仍然暂未开放，功能保留，后续版本再评估</span><span class="en">Still closed; the feature is kept for a later release</span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">权限与数据</span><span class="en">Permissions &amp; data</span></td>
+              <td><span class="zh">相机、麦克风、振动；完全离线，不联网、不上传</span><span class="en">Camera, mic, vibration; fully offline, nothing uploaded</span></td>
+              <td><span class="zh">与 1.1.0 完全一致，不新增任何权限<em>不变</em></span><span class="en">Identical to 1.1.0 — no new permissions<em>SAME</em></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="vnote"><span class="zh"><b>关于收费：</b>具体价格以应用市场商品页为准，这里不写死。1.2.0 是付费下载，应用内没有任何需要再花钱解锁的内容。已经装了 1.1.0 的用户升级到 1.2.0 要不要再付一次，按华为应用市场的规则执行，我们不会在应用内重复收费；退款与发票走应用市场「我的订单」。<b>付费不改变任何数据承诺</b>：还是完全离线、不上传、不收集个人信息。</span><span class="en"><b>About the price:</b> the AppGallery product page is the source of truth — we deliberately do not hardcode a number here. 1.2.0 is a paid download with nothing else to unlock inside the app. Whether people already on 1.1.0 pay again to upgrade follows Huawei AppGallery's rules; we never charge twice inside the app. Refunds and invoices go through the store's order page. <b>The purchase changes nothing about your data</b>: still fully offline, nothing uploaded, nothing collected.</span></p>
+      </div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <span class="tag mint"><span class="zh">常见问题</span><span class="en">FAQ</span></span>
@@ -400,8 +461,8 @@
       </div>
       <div class="fcol">
         <b><span class="zh">应用信息</span><span class="en">APP INFO</span></b>
-        <span class="zh">开发者：Fox-bi（个人开发者）<br>协议版本：1.1.0 · 版本 1.1.0 · 年龄分级 8+<br>当前限时免费，后续可能改为付费下载或提供内购</span>
-        <span class="en">Developer: Fox-bi (individual)<br>Agreement 1.1.0 · Version 1.1.0 · Age rating 8+<br>Free for a limited time; later versions may be a paid download or offer in-app purchases</span>
+        <span class="zh">开发者：Fox-bi（个人开发者）<br>协议版本：1.1.0 · 当前线上版本 1.1.0（免费）· 年龄分级 8+<br>下一版本 1.2.0 计划改为付费下载（一次性购买，无内购）</span>
+        <span class="en">Developer: Fox-bi (individual)<br>Agreement 1.1.0 · Version on AppGallery 1.1.0 (free) · Age rating 8+<br>Next version 1.2.0 is planned as a paid download (one-time purchase, no in-app purchases)</span>
       </div>
     </div>
     <div class="fnote"><span class="zh">© 2026 Funweid · 本页由开发者维护，内容与华为应用市场版本说明保持一致。</span><span class="en">© 2026 Funweid · Maintained by the developer; content follows the AppGallery release notes.</span></div>
