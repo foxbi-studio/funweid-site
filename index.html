@@ -153,6 +153,7 @@
   .vtable .next{color:var(--ink);font-weight:600;}
   .vtable .next em{display:inline-block;font-style:normal;font-size:11.5px;background:var(--mint);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px;}
   .vnote{margin:18px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.75;}
+  .vhead{margin:36px 0 6px;font-size:19px;line-height:1.4;color:var(--ink);}
   .hlist{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:0;padding:0;list-style:none;}
   .hlist li{position:relative;padding-left:30px;font-size:15px;color:var(--ink-2);}
   .hlist li b{color:var(--ink);}
@@ -407,6 +408,43 @@
           </tbody>
         </table>
         <p class="vnote"><span class="zh"><b>关于收费：</b>具体价格以应用市场商品页为准，这里不写死。1.2.0 是付费下载，应用内没有任何需要再花钱解锁的内容。<b>已经装了 1.1.0 的用户</b>：1.1.0 是限时免费版本，装上后可以继续免费使用，功能不受影响；升级到 1.2.0 需要按商品页价格付费下载，我们的计划是升级同样付费，实际以华为应用市场的商品页与规则为准，我们不会在应用内重复收费；退款与发票走应用市场「我的订单」。<b>付费不改变任何数据承诺</b>：还是完全离线、不上传、不收集个人信息。</span><span class="en"><b>About the price:</b> the AppGallery product page is the source of truth — we deliberately do not hardcode a number here. 1.2.0 is a paid download with nothing else to unlock inside the app. <b>If you already have 1.1.0</b>: 1.1.0 is the free-for-a-limited-time release and stays free to use, with nothing removed. Moving up to 1.2.0 requires a paid download at the product-page price; our intent is that upgrading is charged as well, with the store's product page and rules deciding the details, and we never charge twice inside the app. Refunds and invoices go through the store's order page. <b>The purchase changes nothing about your data</b>: still fully offline, nothing uploaded, nothing collected.</span></p>
+      </div>
+
+      <h3 class="vhead"><span class="zh">再下一刻：2.0.0（开发中，未发布）</span><span class="en">And after that: 2.0.0 (in development)</span></h3>
+      <p class="sub"><span class="zh">2.0.0 还没发布，下面是计划和 1.2.0 的差别，发布前仍可能调整。</span><span class="en">2.0.0 is not out yet. Here is how it is planned to differ from 1.2.0; details may still change before release.</span></p>
+      <div class="panel">
+        <table class="vtable">
+          <thead>
+            <tr>
+              <th><span class="zh">项目</span><span class="en">Item</span></th>
+              <th><span class="zh">1.2.0 · 已定稿待发</span><span class="en">1.2.0 · final, pending release</span></th>
+              <th><span class="zh">2.0.0 · 开发中</span><span class="en">2.0.0 · in development</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="zh">题量</span><span class="en">Questions</span></td>
+              <td><span class="zh">14 类主题，约 660 道</span><span class="en">14 categories, about 660 questions</span></td>
+              <td class="next"><span class="zh">600 余道，其中 160 余道为地区专属题<em>变更</em></span><span class="en">600+ questions, 160+ of them regional<em>CHANGED</em></span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">地区适配</span><span class="en">Region matching</span></td>
+              <td><span class="zh">无</span><span class="en">None</span></td>
+              <td class="next"><span class="zh">读取系统语言、时区与地区，在本机判断；无需权限、不联网、不上传；设置里可手动改<em>新增</em></span><span class="en">Reads system language, time zone and region on device; no permission, no network, no upload; changeable in Settings<em>NEW</em></span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">自定义题库</span><span class="en">Custom word packs</span></td>
+              <td><span class="zh">关闭</span><span class="en">Closed</span></td>
+              <td class="next"><span class="zh">开放，最多 10 个，可重命名与删除<em>变更</em></span><span class="en">Opens up: up to 10, renameable and deletable<em>CHANGED</em></span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">权限与数据</span><span class="en">Permissions &amp; data</span></td>
+              <td><span class="zh">相机、麦克风、振动</span><span class="en">Camera, mic, vibration</span></td>
+              <td><span class="zh">不新增任何权限，仍完全离线<em>不变</em></span><span class="en">No new permissions; still fully offline<em>SAME</em></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="vnote"><span class="zh"><b>为什么题量写成「600 余道」而不是一个精确数：</b>2.0.0 的地区题只在该地区出现——马来西亚玩家会看到 kopitiam 那批，秘鲁玩家会看到 chifa 那批，都是中文题里的一小部分。所以每个人的可用题数并不相同，写死一个数字反而不准。14 类通用主题在任何地区都能玩，这部分一道不少。<b>设备识别不出地区时</b>，只出通用题，你可以在「设置 → 题目地区」手动选。</span><span class="en"><b>Why "600+" instead of an exact number:</b> regional questions in 2.0.0 appear only in their own region — a player in Malaysia sees the kopitiam set, a player in Peru sees the chifa set, each a small slice of the Chinese deck. So the playable count genuinely differs per device, and a hard number would be wrong. The 14 general categories are complete and available anywhere. <b>If the device region cannot be detected</b>, only general questions appear, and you can pick a region manually under Settings → Question region.</span></p>
       </div>
     </div>
   </section>
